@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Oculus Desktop Project
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
@@ -15,7 +15,7 @@ namespace Switchboard {
 
         styles_loaded = true;
         var provider = new Gtk.CssProvider ();
-        provider.load_from_resource ("/com/oculusdesktop/switchboard/Switchboard.css");
+        provider.load_from_resource ("/org/orbylis/switchboard/Switchboard.css");
         Gtk.StyleContext.add_provider_for_display (display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
     }
 }

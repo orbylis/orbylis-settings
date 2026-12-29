@@ -1,11 +1,11 @@
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop Project
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop Project
  */
 
 /* org.gnome.Settings as GNOME apps call it, passed on to a stand-in for our app, on a private bus */
 
-const string APP_ID = "com.oculusdesktop.settings";
+const string APP_ID = "org.orbylis.settings";
 
 string address;
 DBusConnection service;
@@ -121,7 +121,7 @@ class Fixture {
             service = connect_to_bus ();
             caller = connect_to_bus ();
             app = connect_to_bus ();
-            app.register_object ("/com/oculusdesktop/settings", new FakeApp ());
+            app.register_object ("/org/orbylis/settings", new FakeApp ());
             app.call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",
                            new Variant ("(su)", APP_ID, 0), null, DBusCallFlags.NONE, -1);
             Switchboard.GnomeSettings.register (service, APP_ID);

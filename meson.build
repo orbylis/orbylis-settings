@@ -1,5 +1,5 @@
 project(
-    'com.oculusdesktop.settings',
+    'org.orbylis.settings',
     'c', 'vala',
     version: '27.0',
     meson_version: '>= 0.57.0'

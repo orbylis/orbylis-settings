@@ -1,10 +1,10 @@
 
-Name:           oculus-settings
+Name:           orbylis-settings
 Version:        27.0
 Release:        %autorelease -b 12
 Summary:        System Settings and the library its pages plug into
 License:        LGPL-2.1-or-later AND GPL-2.0-or-later
-URL:            https://github.com/oculus-desktop/oculus-settings
+URL:            https://github.com/orbylis/orbylis-settings
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
@@ -29,27 +29,27 @@ BuildRequires:  pkgconfig(marble-7)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1)
 
-Requires:       oculus-switchboard%{?_isa} = %{version}-%{release}
+Requires:       orbylis-switchboard%{?_isa} = %{version}-%{release}
 
 %description
-System Settings of Oculus Desktop. Each page is a plug, loaded from a shared
+System Settings of Orbylis Desktop. Each page is a plug, loaded from a shared
 directory.
 
 It originated at elementary OS (https://github.com/elementary/settings) and is
-now maintained by Oculus Desktop.
+now maintained by Orbylis Desktop.
 
-%package -n oculus-switchboard
+%package -n orbylis-switchboard
 Summary:        Library that hosts settings pages (plugs)
 
-%description -n oculus-switchboard
+%description -n orbylis-switchboard
 The Switchboard library: what settings plugs are built against, and what System
 Settings or another program loads them with.
 
-%package -n oculus-switchboard-devel
-Summary:        Development files for oculus-switchboard
-Requires:       oculus-switchboard%{?_isa} = %{version}-%{release}
+%package -n orbylis-switchboard-devel
+Summary:        Development files for orbylis-switchboard
+Requires:       orbylis-switchboard%{?_isa} = %{version}-%{release}
 
-%description -n oculus-switchboard-devel
+%description -n orbylis-switchboard-devel
 Headers, Vala bindings and pkg-config file for writing settings plugs and hosts.
 
 %prep
@@ -61,7 +61,7 @@ Headers, Vala bindings and pkg-config file for writing settings plugs and hosts.
 
 %install
 %meson_install
-%find_lang com.oculusdesktop.settings
+%find_lang org.orbylis.settings
 # Plugs install into subdirectories of this
 mkdir -p %{buildroot}%{_libdir}/switchboard-3
 
@@ -71,22 +71,22 @@ export LANG=C.UTF-8 NO_AT_BRIDGE=1 GTK_A11Y=none GSK_RENDERER=cairo GSETTINGS_BA
 export XDG_RUNTIME_DIR="$(mktemp -d)"
 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpath_builddir} --print-errorlogs --timeout-multiplier 3
 
-%files -f com.oculusdesktop.settings.lang
+%files -f org.orbylis.settings.lang
 %license COPYING
 %{_bindir}/com.oculusdesktop.settings
-%{_datadir}/applications/com.oculusdesktop.settings.desktop
+%{_datadir}/applications/org.orbylis.settings.desktop
 %{_datadir}/dbus-1/services/com.oculusdesktop.settings.service
 %{_datadir}/dbus-1/services/org.gnome.Settings.service
-%{_datadir}/glib-2.0/schemas/com.oculusdesktop.settings.gschema.xml
-%{_datadir}/icons/hicolor/*/apps/com.oculusdesktop.settings.svg
-%{_datadir}/metainfo/com.oculusdesktop.settings.metainfo.xml
+%{_datadir}/glib-2.0/schemas/org.orbylis.settings.gschema.xml
+%{_datadir}/icons/hicolor/*/apps/org.orbylis.settings.svg
+%{_datadir}/metainfo/org.orbylis.settings.metainfo.xml
 
-%files -n oculus-switchboard
+%files -n orbylis-switchboard
 %license COPYING
 %{_libdir}/libswitchboard-3.so.*
 %dir %{_libdir}/switchboard-3
 
-%files -n oculus-switchboard-devel
+%files -n orbylis-switchboard-devel
 %{_includedir}/switchboard-3/
 %{_libdir}/libswitchboard-3.so
 %{_libdir}/pkgconfig/switchboard-3.pc

@@ -32,7 +32,7 @@ namespace Switchboard {
         private static string? plug_to_open = null;
 
         construct {
-            application_id = "com.oculusdesktop.settings";
+            application_id = "org.orbylis.settings";
             flags |= ApplicationFlags.HANDLES_OPEN;
 
             GLib.Intl.setlocale (LocaleCategory.ALL, "");
@@ -159,7 +159,7 @@ namespace Switchboard {
             * Set maximize after height/width else window is min size on unmaximize
             * Bind maximize as SET else get get bad sizes
             */
-            var settings = new Settings ("io.elementary.settings");
+            var settings = new Settings ("org.orbylis.settings");
             settings.bind ("window-height", main_window, "default-height", SettingsBindFlags.DEFAULT);
             settings.bind ("window-width", main_window, "default-width", SettingsBindFlags.DEFAULT);
 
