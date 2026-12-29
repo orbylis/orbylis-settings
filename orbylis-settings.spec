@@ -73,9 +73,9 @@ xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpat
 
 %files -f org.orbylis.settings.lang
 %license COPYING
-%{_bindir}/com.oculusdesktop.settings
+%{_bindir}/org.orbylis.settings
 %{_datadir}/applications/org.orbylis.settings.desktop
-%{_datadir}/dbus-1/services/com.oculusdesktop.settings.service
+%{_datadir}/dbus-1/services/org.orbylis.settings.service
 %{_datadir}/dbus-1/services/org.gnome.Settings.service
 %{_datadir}/glib-2.0/schemas/org.orbylis.settings.gschema.xml
 %{_datadir}/icons/hicolor/*/apps/org.orbylis.settings.svg
