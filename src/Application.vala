@@ -183,7 +183,7 @@ namespace Switchboard {
 
         private static void paint_content (Gtk.Widget widget, bool under_bar = false) {
             var paned = widget as Gtk.Paned;
-            if (paned != null && paned.start_child.has_css_class (Granite.STYLE_CLASS_SIDEBAR)) {
+            if (paned != null && paned.start_child.has_css_class ("sidebar")) {
                 paint_content (paned.end_child, under_bar);
                 return;
             }
@@ -200,7 +200,7 @@ namespace Switchboard {
             if (widget is Gtk.Box) {
                 for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ()) {
                     var is_header = child is Adw.HeaderBar || child is Gtk.HeaderBar;
-                    has_header = has_header || (is_header && !child.has_css_class (Granite.STYLE_CLASS_FLAT));
+                    has_header = has_header || (is_header && !child.has_css_class ("flat"));
                 }
             }
 
@@ -215,7 +215,7 @@ namespace Switchboard {
 
             // With no bar above it the page is one pane of glass with its header, where the theme has that
             if (under_bar) {
-                widget.add_css_class (Granite.STYLE_CLASS_BACKGROUND);
+                widget.add_css_class ("background");
             } else {
                 Marble.Flat.page (widget);
             }
